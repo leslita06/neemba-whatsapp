@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Neemba, devis de location</title>
+<link rel="icon" href="assets/favicon.svg?v=1" type="image/svg+xml">
+<style>
+@font-face{font-family:"Inter";src:url("assets/Inter.ttf?v=1") format("truetype");font-weight:100 900}
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:#E9ECEF;color:#3E4C59;font-size:13px;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.bar{position:sticky;top:0;display:flex;justify-content:center;gap:10px;padding:12px;background:#E9ECEF;z-index:2}
+.bar button{font:inherit;font-weight:600;font-size:14px;border:0;border-radius:10px;padding:10px 18px;background:#003B83;color:#fff;cursor:pointer}
+.page{width:210mm;min-height:297mm;margin:0 auto 24px;background:#fff;padding:18mm 18mm 14mm;position:relative;box-shadow:0 10px 30px rgba(0,0,0,.12);display:flex;flex-direction:column}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:10mm;border-bottom:3px solid #25455E}
+.hd img{height:15mm;width:auto}
+.hd .meta{text-align:right}
+.hd h1{font-size:22px;color:#143852;letter-spacing:-.01em}
+.hd .meta p{color:#6B7785}
+.demo{margin-top:6mm;background:#FFF8D9;border:1px solid #F3E3A0;color:#6E5A12;border-radius:8px;padding:7px 12px;font-weight:600;font-size:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10mm;margin:8mm 0}
+.two h3{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#B39843;margin-bottom:4px}
+.two b{color:#0F2233}
+table{width:100%;border-collapse:collapse;margin-top:2mm}
+th{background:#25455E;color:#fff;text-align:left;font-size:11.5px;font-weight:600;padding:9px 10px}
+th:last-child,td:last-child{text-align:right}
+td{padding:10px;border-bottom:1px solid #E3E7EB;vertical-align:top}
+td small{display:block;color:#6B7785}
+.tot{margin-left:auto;width:85mm;margin-top:6mm}
+.tot div{display:flex;justify-content:space-between;padding:6px 10px}
+.tot .g{background:#143852;color:#fff;border-radius:8px;font-size:16px;font-weight:700;padding:10px 12px;margin-top:4px}
+.inc{margin-top:8mm;display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}
+.inc div{border:1px solid #E3E7EB;border-radius:8px;padding:8px 10px}
+.inc b{display:block;color:#0F2233}
+.cond{margin-top:8mm;font-size:11.5px;color:#6B7785}
+.cond li{margin-left:16px;margin-bottom:3px}
+.ft{margin-top:auto;padding-top:8mm;border-top:1px solid #E3E7EB;display:flex;justify-content:space-between;font-size:11px;color:#8C8C8C}
+@media print{body{background:#fff}.bar{display:none}.page{margin:0;box-shadow:none}}
+@media (max-width:820px){.page{width:100%;min-height:0;padding:22px 18px}.hd img{height:40px}.two{grid-template-columns:1fr;gap:14px}.tot{width:100%}.inc{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="bar"><button type="button" id="pdf">Enregistrer en PDF</button></div>
+<div class="page">
+  <div class="hd">
+    <img src="assets/logo-neemba-dark.svg?v=1" alt="Neemba">
+    <div class="meta"><h1>Devis de location</h1><p id="num">DL-2026-0418</p><p id="date"></p></div>
+  </div>
+  <p class="demo">Données fictives de démonstration. Devis indicatif, confirmé par un commercial location Neemba.</p>
+  <div class="two">
+    <div><h3>Client</h3><p><b id="cli">Lagune BTP</b><br>Demande reçue sur WhatsApp</p></div>
+    <div><h3>Émis par</h3><p><b>Neemba Côte d'Ivoire</b><br>Location d'engins, agence <span id="site2">San Pédro</span></p></div>
+  </div>
+  <table>
+    <thead><tr><th>Désignation</th><th>Durée</th><th>Prix unitaire HT</th><th>Montant HT</th></tr></thead>
+    <tbody id="lignes"></tbody>
+  </table>
+  <div class="tot" id="tot"></div>
+  <div class="inc">
+    <div><b>Début</b><span id="deb"></span></div>
+    <div><b>Entretien</b>inclus, sur site</div>
+    <div><b>Assistance</b>technicien sous 24 h</div>
+  </div>
+  <ul class="cond">
+    <li>Prix en FCFA hors taxes, valables 15 jours. TVA en sus au taux en vigueur.</li>
+    <li>Engin livré avec plein de gazole ; carburant ensuite à la charge du client.</li>
+    <li>Opérateur sur demande, en option. Assurance de l'engin selon les conditions générales de location.</li>
+  </ul>
+  <div class="ft"><span>Neemba Côte d'Ivoire : Abidjan, San Pédro, Bouaké</span><span>Page 1/1</span></div>
+</div>
+<script>
+(function(){
+var q=new URLSearchParams(location.search);
+function g(k,d){return q.get(k)||d}
+function f(n){return Math.round(n).toLocaleString('fr-FR').replace(/\u202f|\u00a0/g,' ')+' FCFA'}
+function t(id,v){document.getElementById(id).textContent=v}
+var d=Number(g('d','14')),j=Number(g('j','230000')),r=Number(g('r','10')),tr=Number(g('t','450000'));
+var base=d*j,rem=Math.round(base*r/100),tot=base-rem+tr;
+var dur=d%30===0?(d/30)+' mois':d%7===0?(d/7)+' semaine'+(d>7?'s':''):d+' jours';
+t('num',g('n','DL-2026-0418'));t('cli',g('c','Lagune BTP'));t('site2',g('s','San Pédro'));t('deb',' '+g('deb','à confirmer'));
+var now=new Date();t('date','Émis le '+now.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}));
+var L='<tr><td><b>'+g('e','Niveleuse 140')+'</b><small>Chantier : '+g('s','San Pédro')+'</small></td><td>'+dur+' ('+d+' j)</td><td>'+f(j)+' / jour</td><td>'+f(base)+'</td></tr>';
+if(rem)L+='<tr><td>Remise longue durée</td><td></td><td>'+r+' %</td><td>-'+f(rem)+'</td></tr>';
+L+='<tr><td>Transport aller-retour (porte-engin)</td><td></td><td></td><td>'+(tr?f(tr):'inclus')+'</td></tr>';
+document.getElementById('lignes').innerHTML=L;
+document.getElementById('tot').innerHTML='<div><span>Sous-total HT</span><span>'+f(base-rem+tr)+'</span></div><div class="g"><span>Total HT</span><span>'+f(tot)+'</span></div>';
+document.title='Devis '+g('n','DL-2026-0418')+', Neemba';
+document.getElementById('pdf').addEventListener('click',function(){window.print()});
+})();
+</script>
+</body>
+</html>

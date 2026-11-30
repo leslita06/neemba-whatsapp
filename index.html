@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Neemba, agent client WhatsApp (démonstration)</title>
+<meta name="description" content="L'agent client de Neemba sur WhatsApp : pièces, atelier, location. Données fictives de démonstration.">
+<link rel="icon" href="assets/favicon.svg?v=1" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css?v=2">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <img class="logo" src="assets/logo-neemba-dark.svg?v=1" alt="Neemba">
+    <span class="top-sep"></span>
+    <span class="top-name">Agent client WhatsApp</span>
+    <span class="pill pill-demo"><i></i>Données fictives de démonstration</span>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-txt">
+      <p class="eyebrow"><span class="dot"></span>Agent en service : pièces, atelier, location</p>
+      <h1>Vos clients écrivent sur WhatsApp.<br><span>L'agent Neemba fait le travail.</span></h1>
+      <p class="lede">Il reconnaît une pièce sur photo ou par numéro de série, lit le stock des trois sites, ouvre le ticket atelier, prépare le devis de location et passe la main à un conseiller dès qu'on le demande. Branché sur votre ERP et votre suivi de flotte.</p>
+    </div>
+    <div class="impact" id="impact">
+      <div class="imp"><span class="imp-ic" data-ic="bolt"></span><b data-count="18" data-suffix=" s">18 s</b><span>première réponse, de jour comme de nuit</span></div>
+      <div class="imp"><span class="imp-ic" data-ic="check"></span><b data-count="72" data-suffix=" %">72 %</b><span>des demandes réglées sans attente</span></div>
+      <div class="imp"><span class="imp-ic" data-ic="clock"></span><b data-count="31" data-suffix=" h">31 h</b><span>rendues chaque semaine au comptoir et à l'atelier</span></div>
+    </div>
+  </div>
+</section>
+
+<main class="stage-band">
+  <div class="wrap stage">
+    <aside class="col-l">
+      <p class="col-k">Rejouer une conversation</p>
+      <div class="paths" id="paths"></div>
+      <div class="rules">
+        <p class="col-k">Ses règles</p>
+        <ul>
+          <li><span data-ic="list"></span>Il propose des choix au lieu de poser des questions.</li>
+          <li><span data-ic="msg"></span>Pas de bienvenue si le client a déjà dit ce qu'il veut.</li>
+          <li><span data-ic="mic"></span>Il lit les photos et écoute les notes vocales.</li>
+          <li><span data-ic="user"></span>Un humain sur simple demande, avec l'historique.</li>
+        </ul>
+      </div>
+    </aside>
+
+    <section class="col-phone">
+      <div class="phone">
+        <div class="ph-notch"></div>
+        <div class="ph-bar"><span>13:30</span><span class="ph-sig"><i></i><i></i><i></i><i></i></span></div>
+        <div class="ph-head">
+          <span class="ph-back" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="ph-av"><img src="assets/logo-mark.svg?v=1" alt=""></span>
+          <span class="ph-id"><b>Neemba Côte d'Ivoire <svg class="ph-ok" viewBox="0 0 24 24"><path d="M12 2l2.4 2.1 3.2-.3.9 3.1 2.8 1.6-1.1 3 1.1 3-2.8 1.6-.9 3.1-3.2-.3L12 22l-2.4-2.1-3.2.3-.9-3.1-2.8-1.6 1.1-3-1.1-3 2.8-1.6.9-3.1 3.2.3z" fill="#25D366"/><path d="M8.3 12.2l2.4 2.4 5-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></b><span id="ph-status">en ligne</span></span>
+          <button type="button" class="ph-reset" id="reset" aria-label="Recommencer"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <div class="chat" id="chat" aria-live="polite"></div>
+        <div class="sugg" id="sugg"></div>
+        <form class="ph-input" id="form" autocomplete="off">
+          <button type="button" class="ph-att" id="att" aria-label="Joindre une photo ou une note vocale"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+          <input id="msg" type="text" placeholder="Message" aria-label="Votre message">
+          <button type="submit" class="ph-send" aria-label="Envoyer"><svg viewBox="0 0 24 24"><path d="M4 20l17-8L4 4l2 8-2 8zm2-8h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+        </form>
+        <div class="att-menu" id="att-menu" hidden>
+          <button type="button" data-att="plaque"><span data-ic="camera"></span>Photo de la plaque de série</button>
+          <button type="button" data-att="dent"><span data-ic="image"></span>Photo d'une pièce</button>
+          <button type="button" data-att="vocal"><span data-ic="mic"></span>Note vocale</button>
+        </div>
+      </div>
+      <p class="ph-cap">Le même agent répond en vrai sur WhatsApp. Ici, touchez un choix ou écrivez, par exemple « prix d'un filtre à air » ou « je veux parler à quelqu'un ».</p>
+    </section>
+
+    <aside class="col-r">
+      <div class="act">
+        <div class="act-h">
+          <div><p class="col-k">En coulisses</p><h2>Ce que l'agent a fait</h2></div>
+          <span class="live"><i></i>en direct</span>
+        </div>
+        <ol class="act-list" id="act-list"></ol>
+        <p class="act-empty" id="act-empty">Les actions de l'agent apparaissent ici au fil de la conversation : pièce trouvée, ticket atelier, devis…</p>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<section class="wrap chain-sec">
+  <div class="sec-h">
+    <p class="sec-k">Sa place dans la chaîne Neemba</p>
+    <h2>De la question du client à la facture, sans ressaisie</h2>
+    <p class="sec-l">Chaque étape s'allume quand l'agent y intervient dans la conversation ci-dessus.</p>
+  </div>
+  <ol class="chain" id="chain">
+    <li data-k="client"><span class="ch-ic" data-ic="msg"></span><b>Client</b><small>WhatsApp, texte, photo, vocal</small><em>Demande comprise et rattachée au compte client</em></li>
+    <li data-k="pieces"><span class="ch-ic" data-ic="box"></span><b>Pièces</b><small>ERP, stock des 3 sites</small><em>Pièce identifiée, stock lu, réservation ou livraison</em></li>
+    <li data-k="atelier"><span class="ch-ic" data-ic="wrench"></span><b>Atelier</b><small>Ordres de travail, suivi de flotte</small><em>Ticket créé avec la panne, la machine et le créneau</em></li>
+    <li data-k="location"><span class="ch-ic" data-ic="truck"></span><b>Location</b><small>Parc et disponibilités</small><em>Engin trouvé, devis préparé, pré-réservation</em></li>
+    <li data-k="facturation"><span class="ch-ic" data-ic="doc"></span><b>Facturation</b><small>Proforma et bon de commande</small><em>Le document part prêt à facturer, un humain valide</em></li>
+  </ol>
+</section>
+
+<section class="wrap dash-sec">
+  <div class="sec-h">
+    <p class="sec-k">Côté Neemba, lundi 30 novembre</p>
+    <h2>La journée de l'agent</h2>
+  </div>
+  <div class="dash">
+    <div class="card kpis">
+      <div><b id="k-total">47</b><span>conversations</span></div>
+      <div><b id="k-auto">34</b><span>réglées par l'agent</span></div>
+      <div><b id="k-hum">9</b><span>passées à un humain</span></div>
+      <div><b>18 s</b><span>première réponse, médiane</span></div>
+    </div>
+    <div class="card chart">
+      <div class="c-h"><h3>Demandes par heure</h3><div class="legend" id="legend"></div></div>
+      <div id="c-heures"></div>
+    </div>
+    <div class="card chart">
+      <div class="c-h"><h3>Par motif</h3></div>
+      <div id="c-motifs"></div>
+    </div>
+    <div class="card chart">
+      <div class="c-h"><h3>Délai de première réponse</h3></div>
+      <div id="c-delai"></div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <img src="assets/logo-neemba-dark.svg?v=1" alt="Neemba" class="foot-logo">
+    <span>Données fictives de démonstration. Prix indicatifs en FCFA hors taxes ; un conseiller Neemba confirme prix, délais et créneaux.</span>
+    <span class="yel">Proposé par Yelema</span>
+  </div>
+</footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-label="Devis">
+    <button type="button" class="modal-x" id="modal-x" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    <iframe id="modal-f" title="Devis de location"></iframe>
+  </div>
+</div>
+
+<script src="assets/agent.js?v=2"></script>
+<script src="assets/app.js?v=2"></script>
+</body>
+</html>
